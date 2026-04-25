@@ -1,0 +1,173 @@
+.pipeline-runner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #f8f9fc;
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+}
+
+.pipeline-runner__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #0f1629, #1e1065);
+  flex-shrink: 0;
+}
+.pipeline-runner__icon  { font-size: 22px; }
+.pipeline-runner__title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; color: #fff; }
+.pipeline-runner__sub   { font-size: 10px; color: rgba(255,255,255,0.45); }
+
+.pipeline-runner__body {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  flex: 1;
+  overflow: hidden;
+  gap: 0;
+}
+
+.pipeline-runner__left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: #fff;
+  border-right: 1px solid #e2e8f0;
+  overflow-y: auto;
+}
+
+.pipeline-runner__right {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.pipeline-runner__field-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.pipeline-runner__urls {
+  width: 100%;
+  background: #f8f9fc;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: #334155;
+  resize: none;
+  outline: none;
+  line-height: 1.6;
+}
+.pipeline-runner__urls:focus { border-color: #8b5cf6; }
+
+.pipeline-runner__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pipeline-runner__step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #94a3b8;
+  transition: color 0.2s;
+}
+.pipeline-runner__step.active { color: #6c3bff; font-weight: 600; }
+.pipeline-runner__step.done   { color: #059669; }
+
+.pipeline-runner__step-dot {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  border: 2px solid #e2e8f0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.pipeline-runner__step.active .pipeline-runner__step-dot { background: #ede9fe; border-color: #6c3bff; color: #6c3bff; }
+.pipeline-runner__step.done   .pipeline-runner__step-dot { background: #d1fae5; border-color: #059669; color: #059669; }
+
+.pipeline-runner__spinner { font-size: 14px; animation: spin 0.8s linear infinite; margin-left: auto; color: #6c3bff; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.pipeline-runner__run-btn {
+  padding: 9px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #6c3bff, #8b5cf6);
+  color: #fff;
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.04em;
+}
+.pipeline-runner__run-btn:hover:not(:disabled) { opacity: 0.88; transform: translateY(-1px); }
+.pipeline-runner__run-btn:disabled             { opacity: 0.6; cursor: not-allowed; }
+.pipeline-runner__run-btn--running             { background: #64748b; }
+
+.pipeline-runner__result {
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.pipeline-runner__result.success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+.pipeline-runner__result.error   { background: #ffe4e6; color: #9f1239; border: 1px solid #fecdd3; }
+
+.pipeline-runner__log {
+  flex: 1;
+  background: #0f172a;
+  border-radius: 7px;
+  padding: 10px;
+  overflow-y: auto;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: 'DM Mono', monospace;
+}
+.pipeline-runner__log-empty { font-size: 10px; color: rgba(255,255,255,0.2); }
+.pipeline-runner__log-entry { display: flex; gap: 8px; font-size: 10px; }
+.pipeline-runner__log-time  { color: rgba(255,255,255,0.25); flex-shrink: 0; }
+.pipeline-runner__log--info    { color: rgba(255,255,255,0.6); }
+.pipeline-runner__log--step    { color: #a78bfa; }
+.pipeline-runner__log--success { color: #34d399; }
+.pipeline-runner__log--warn    { color: #fbbf24; }
+.pipeline-runner__log--error   { color: #f87171; }
+
+/* Table */
+.pipeline-runner__table-wrap { flex: 1; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; }
+.pipeline-runner__table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.pipeline-runner__table thead { background: #f1f4f9; position: sticky; top: 0; }
+.pipeline-runner__table th { padding: 8px 10px; text-align: left; font-size: 10px; font-weight: 700; color: #94a3b8; letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 1px solid #e2e8f0; }
+.pipeline-runner__table td { padding: 8px 10px; color: #334155; border-bottom: 1px solid #f1f4f9; }
+.pipeline-runner__table tr:hover td { background: #f8f9fc; }
+.pipeline-runner__rfp-id { font-family: 'DM Mono', monospace; font-size: 10px; color: #6c3bff; font-weight: 600; }
+.pipeline-runner__url    { font-family: 'DM Mono', monospace; font-size: 10px; color: #64748b; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pipeline-runner__status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #10b981; margin-right: 6px; }
+.pipeline-runner__empty { text-align: center; color: #94a3b8; padding: 20px; }
+
+/* ── Integration additions ────────────────────────────────────────────────── */
+.pipeline-runner__header-err { color: #f59e0b; font-size: 9px; }
+.pipeline-runner__table-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.pipeline-runner__refresh-btn {
+  padding: 3px 9px; border-radius: 5px;
+  background: #f1f4f9; border: 1px solid #e2e8f0;
+  color: #64748b; font-size: 10px; font-weight: 600; cursor: pointer;
+}
+.pipeline-runner__refresh-btn:hover { background: #e2e8f0; }
+.pipeline-runner__table-loading { font-size: 11px; color: #94a3b8; padding: 8px 0; }
+.pipeline-runner__score { font-weight: 700; color: #6c3bff; font-family: 'DM Mono', monospace; }
+.pipeline-runner__ts { font-family: 'DM Mono', monospace; font-size: 10px; color: #94a3b8; }

@@ -1,0 +1,110 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   RFP Dashboard — Design System Tokens
+   Enterprise: deep navy + violet + teal on white card surfaces
+   Font: Plus Jakarta Sans (display) + DM Sans (body)
+═══════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  /* Brand palette */
+  --rfp-navy:        #0f1629;
+  --rfp-navy-mid:    #1a2240;
+  --rfp-navy-light:  #243058;
+
+  --rfp-violet:      #6c3bff;
+  --rfp-violet-mid:  #8b5cf6;
+  --rfp-violet-pale: #ede9fe;
+
+  --rfp-blue:        #2563eb;
+  --rfp-blue-mid:    #3b82f6;
+  --rfp-blue-pale:   #dbeafe;
+
+  --rfp-teal:        #0d9488;
+  --rfp-teal-mid:    #14b8a6;
+  --rfp-teal-pale:   #ccfbf1;
+
+  --rfp-amber:       #d97706;
+  --rfp-amber-pale:  #fef3c7;
+
+  --rfp-rose:        #e11d48;
+  --rfp-rose-pale:   #ffe4e6;
+
+  --rfp-green:       #059669;
+  --rfp-green-pale:  #d1fae5;
+
+  /* Surfaces */
+  --rfp-white:       #ffffff;
+  --rfp-surface:     #f8f9fc;
+  --rfp-surface-2:   #f1f4f9;
+  --rfp-border:      #e2e8f0;
+  --rfp-border-mid:  #cbd5e1;
+
+  /* Text */
+  --rfp-text-primary:   #0f172a;
+  --rfp-text-secondary: #475569;
+  --rfp-text-tertiary:  #94a3b8;
+
+  /* Gradients */
+  --rfp-grad-header: linear-gradient(135deg, #0f1629 0%, #1e1065 50%, #0f1629 100%);
+  --rfp-grad-violet: linear-gradient(135deg, #6c3bff, #8b5cf6);
+  --rfp-grad-blue:   linear-gradient(135deg, #2563eb, #3b82f6);
+  --rfp-grad-teal:   linear-gradient(135deg, #0d9488, #14b8a6);
+  --rfp-grad-multi:  linear-gradient(135deg, #6c3bff 0%, #2563eb 50%, #0d9488 100%);
+
+  /* Shadows */
+  --rfp-shadow-sm:  0 1px 3px rgba(15,22,41,0.08), 0 1px 2px rgba(15,22,41,0.04);
+  --rfp-shadow-md:  0 4px 12px rgba(15,22,41,0.1),  0 2px 4px rgba(15,22,41,0.06);
+  --rfp-shadow-lg:  0 8px 24px rgba(15,22,41,0.12), 0 4px 8px rgba(15,22,41,0.06);
+  --rfp-shadow-xl:  0 16px 48px rgba(15,22,41,0.16);
+  --rfp-shadow-violet: 0 4px 16px rgba(108,59,255,0.25);
+  --rfp-shadow-teal:   0 4px 16px rgba(13,148,136,0.2);
+
+  /* Radii */
+  --rfp-r-sm: 6px;
+  --rfp-r-md: 10px;
+  --rfp-r-lg: 14px;
+  --rfp-r-xl: 20px;
+
+  /* Fonts */
+  --rfp-font-display: 'Plus Jakarta Sans', sans-serif;
+  --rfp-font-body:    'DM Sans', sans-serif;
+}
+
+/* ── Shared utility classes ──────────────────────────────────────────────── */
+.rfp-card {
+  background: var(--rfp-white);
+  border-radius: var(--rfp-r-lg);
+  border: 1px solid var(--rfp-border);
+  box-shadow: var(--rfp-shadow-sm);
+  overflow: hidden;
+}
+
+.rfp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rfp-badge--violet  { background: var(--rfp-violet-pale); color: var(--rfp-violet); }
+.rfp-badge--blue    { background: var(--rfp-blue-pale);   color: var(--rfp-blue); }
+.rfp-badge--teal    { background: var(--rfp-teal-pale);   color: var(--rfp-teal); }
+.rfp-badge--amber   { background: var(--rfp-amber-pale);  color: var(--rfp-amber); }
+.rfp-badge--rose    { background: var(--rfp-rose-pale);   color: var(--rfp-rose); }
+.rfp-badge--green   { background: var(--rfp-green-pale);  color: var(--rfp-green); }
+
+.rfp-section-title {
+  font-family: var(--rfp-font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rfp-text-tertiary);
+  margin-bottom: 10px;
+}

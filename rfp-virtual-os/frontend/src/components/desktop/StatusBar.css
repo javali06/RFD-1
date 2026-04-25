@@ -1,0 +1,68 @@
+.status-bar {
+  position: relative;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 16px;
+  background: rgba(8, 12, 18, 0.92);
+  border-bottom: 1px solid rgba(32, 178, 170, 0.18);
+  backdrop-filter: blur(8px);
+  flex-shrink: 0;
+  gap: 16px;
+}
+
+.status-bar__brand {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #20b2aa;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.status-bar__active-app {
+  font-size: 11px;
+  color: rgba(226, 232, 240, 0.5);
+  flex: 1;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.status-bar__right {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.status-bar__backend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(226, 232, 240, 0.35);
+}
+.status-bar__backend-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: rgba(226, 232, 240, 0.2);
+}
+.status-bar__backend--online  .status-bar__backend-dot { background: #20b2aa; box-shadow: 0 0 4px rgba(32,178,170,0.7); }
+.status-bar__backend--offline .status-bar__backend-dot { background: #ef4444; }
+.status-bar__backend--checking .status-bar__backend-dot { background: #f59e0b; animation: pulse-check 1s ease-in-out infinite; }
+@keyframes pulse-check { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.status-bar__date {
+  font-size: 10px;
+  color: rgba(226, 232, 240, 0.35);
+  letter-spacing: 0.06em;
+}
+
+.status-bar__time {
+  font-size: 11px;
+  color: rgba(226, 232, 240, 0.7);
+  letter-spacing: 0.08em;
+}

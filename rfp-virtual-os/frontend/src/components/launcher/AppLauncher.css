@@ -1,0 +1,74 @@
+/* ── Dock ─────────────────────────────────────────────────────────────────── */
+
+.dock {
+  position: relative;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 20px 10px;
+  flex-shrink: 0;
+
+  background: rgba(8, 12, 18, 0.88);
+  border-top: 1px solid rgba(32, 178, 170, 0.14);
+  backdrop-filter: blur(16px);
+}
+
+/* ── Individual dock item ─────────────────────────────────────────────────── */
+
+.dock__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 14px 4px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.04);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+  color: inherit;
+  min-width: 64px;
+}
+
+.dock__item:hover {
+  background: rgba(32, 178, 170, 0.1);
+  transform: translateY(-3px);
+}
+
+.dock__item--active {
+  background: rgba(32, 178, 170, 0.12);
+}
+
+.dock__icon {
+  font-size: 22px;
+  line-height: 1;
+  display: block;
+}
+
+.dock__label {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: rgba(226, 232, 240, 0.4);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.dock__item--active .dock__label {
+  color: rgba(32, 178, 170, 0.8);
+}
+
+/* Running indicator */
+.dock__dot {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #20b2aa;
+  box-shadow: 0 0 5px rgba(32, 178, 170, 0.8);
+}
